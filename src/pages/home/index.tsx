@@ -5,7 +5,7 @@ export default function Home() {
   return (
     <Container>
       <section className="py-12 text-center">
-        <h1 className="text-4xl font-bold mb-6">Welcome to the Heart Consultants international portal</h1>
+        <h1 className="text-4xl font-bold mb-6">Welcome to carbon design</h1>
         <Button onClick={function Zye(){}}>
             Button
         </Button>
