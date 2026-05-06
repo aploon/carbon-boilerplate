@@ -1,0 +1,28 @@
+@import '@mdxeditor/editor/style.css';
+
+table, caption, tbody, tfoot, thead, tr, th, td {
+    vertical-align: middle !important;
+}
+
+/* Ensure MDXEditor nested dialogs / dropdowns appear above Carbon modal overlay */
+.mdxeditor-popup-container {
+  z-index: 9001 !important; 
+}
+
+/* Ensure MDXEditor image dialog file input is visible */
+.mdxeditor-popup-container input[type="file"][name="file"][accept="image/*"] {
+  all: unset !important;
+  background: #f5f5f7 !important;
+  border: 2px dashed #d1d5db !important;
+  border-radius: 8px !important;
+  padding: 24px !important;
+  text-align: center !important;
+  color: #6e6e73 !important;
+  font-size: 1rem !important;
+  cursor: pointer !important;
+}
+
+/* editor background color */
+.mdxeditor-rich-text-editor {
+  background-color: #ffffff !important;
+}

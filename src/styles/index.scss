@@ -1,0 +1,166 @@
+@use '@carbon/react' with (
+  $font-path: '@ibm/plex',
+  $theme: (
+
+  )
+);
+@use '@carbon/react/scss/type';
+
+// -----------------------------------------------------------------------------
+// Custom color system (light + dark) via Carbon CSS custom properties.
+// These override the emitted --cds-* tokens directly, which is the safest
+// fallback when module-level theming conflicts arise.
+// -----------------------------------------------------------------------------
+
+// Default / light themes (white, g10) use the Heart Consultants brand color.
+:root,
+[data-carbon-theme='white'],
+[data-carbon-theme='g10'] {
+  --cds-button-primary: #ce2f1f;
+  --cds-button-primary-hover: #b5291a;
+  --cds-button-primary-active: #991f14;
+  --cds-button-primary-text: #ffffff;
+
+  --cds-button-tertiary: #ce2f1f;
+  --cds-button-tertiary-hover: #b5291a;
+  --cds-button-tertiary-active: #991f14;
+  --cds-button-tertiary-text: #ffffff;
+
+  --cds-background-brand: #0f3f60;
+
+  --cds-link-primary: #ce2f1f;
+  --cds-link-primary-hover: #b5291a;
+  --cds-focus: #ce2f1f;
+
+  --cds-interactive: #ce2f1f;
+  --cds-border-interactive: #ce2f1f;
+  --cds-icon-interactive: #ce2f1f;
+}
+
+// Dark themes (g90, g100) use a slightly lighter variant for contrast.
+[data-carbon-theme='g90'],
+[data-carbon-theme='g100'] {
+  --cds-button-primary: #ce2f1f;
+  --cds-button-primary-hover: #b5291a;
+  --cds-button-primary-active: #991f14;
+  --cds-button-primary-text: #ffffff;
+
+  --cds-button-tertiary: #ce2f1f;
+  --cds-button-tertiary-hover: #b5291a;
+  --cds-button-tertiary-active: #991f14;
+  --cds-button-tertiary-text: #ffffff;
+
+  --cds-background-brand: #0f3f60;
+
+  --cds-link-primary: #ce2f1f;
+  --cds-link-primary-hover: #b5291a;
+  --cds-focus: #ce2f1f;
+
+  --cds-interactive: #ce2f1f;
+  --cds-border-interactive: #ce2f1f;
+  --cds-icon-interactive: #ce2f1f;
+}
+
+/// Remove overrides once Carbon bugs are fixed upstream.
+/// Need grid option to not add page gutters at large viewports, to also use when nesting grids
+/// @link https://github.com/carbon-design-system/carbon/issues/2792
+@media (min-width: 42rem) {
+  .cds--grid--no-gutter {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/// Padding was introduced in 10.3.0, needs an option to let grid set the viewport gutter
+/// @link https://github.com/carbon-design-system/carbon/issues/3010
+.cds--content {
+  margin-top: 0;
+  background: var(--cds-background);
+  min-height: 100vh;
+}
+
+// Global styles
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family-primary, 'IBM Plex Sans', sans-serif);
+  color: var(--color-text-primary, #161616);
+  background-color: var(--color-background, #ffffff);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+// custom
+
+// Make btn hover cursor pointer
+button:hover {
+  cursor: pointer !important;
+}
+
+// Make content margin-top 70px
+.cds--content {
+  margin-block-start: 70px !important;
+}
+
+// Make link have body-compact-02 font (more info in carbon doc)
+a.cds--header__menu-item {
+  @include type.type-style('body-compact-02');
+}
+.cds--side-nav a.cds--header__menu-item {
+  @include type.type-style('body-compact-02');
+}
+
+// make breadcrumb always row direction 
+ol.cds--breadcrumb.cds--breadcrumb--no-trailing-slash {
+  display: flex;
+}
+
+// make header 'languages' overflow menu z-index 10000
+ul.cds--overflow-menu-options {
+  z-index: 10000;
+}
+
+// make sideNav overlay margin-top 20px
+header .cds--side-nav__overlay {
+  margin-top: 20px;
+}
+// make sideNav items have min height 50px
+header nav.cds--side-nav__navigation .cds--header__menu-item {
+  min-height: 50px;
+}
+// make sideNav submenu items have padding-left 32px
+header nav.cds--side-nav__navigation .cds--header__submenu ul .cds--header__menu-item {
+  padding-left: 32px !important;
+}
+// make sideNav items text truncate
+header nav.cds--side-nav__navigation .cds--header__menu-item .cds--text-truncate--end {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// make modal container dont have full height
+.cds--modal-container {
+  height: auto;
+  max-height: 90vh;
+  position: relative;
+}
+
+// Give top to container to adapt modal for dynamic screen on mobile
+@media (max-width: 767px) {
+  .cds--modal-container {
+    max-height: 100dvh;
+    top: calc((100dvh - 100vh) / 2);
+  }
+}
+
+// Reduce doctor-specific-date width
+.doctor-specific-date .cds--date-picker__input {
+  inline-size: 9rem !important;
+}
+
+

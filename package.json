@@ -1,0 +1,48 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "extract-translations": "node ./scripts/translate/extract-translations.js",
+    "replace-translations": "node ./scripts/translate/replace-translations.js",
+    "re-replace-translations": "node ./scripts/translate/re-replace-translations.js"
+  },
+  "dependencies": {
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-router-dom": "^7.9.5",
+    "tailwindcss": "^4.1.16",
+    "sass": "^1.93.2",
+    "axios": "^1.13.2",
+    "detect-browser-language": "^0.0.2",
+    "i18next": "^25.7.3",
+    "lucide-react": "^0.555.0",
+    "marked": "^17.0.0",
+    "react-i18next": "^16.5.1",
+    "react-redux": "^9.2.0",
+    "@carbon/icons-react": "^11.69.0",
+    "@carbon/react": "^1.93.0",
+    "@mdxeditor/editor": "^3.49.2",
+    "@reduxjs/toolkit": "^2.11.0",
+    "@tailwindcss/vite": "^4.1.16"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.12.2",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.2.1",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.5.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.58.2",
+    "vite": "^8.0.10"
+  }
+}

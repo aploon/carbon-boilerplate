@@ -1,0 +1,201 @@
+@layer theme, base, components;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);
+
+@import "tailwindcss/utilities.css";
+
+@theme {
+    --color-primary: oklch(56% 0.2 30.12); /* #ce2f1f */
+    --color-primary-100: oklch(90% 0.2 30.12);
+    --color-primary-200: oklch(80% 0.2 30.12);
+    --color-primary-300: oklch(70% 0.2 30.12);
+    --color-primary-400: oklch(60% 0.2 30.12);
+    --color-primary-500: oklch(50% 0.2 30.12);
+    --color-primary-600: oklch(40% 0.2 30.12);
+    --color-primary-700: oklch(30% 0.2 30.12);
+    --color-primary-800: oklch(20% 0.2 30.12);
+    --color-primary-900: oklch(10% 0.2 30.12);
+}
+
+/* Hide scrollbars for horizontal scrollers (cross-browser) */
+.no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+}
+.no-scrollbar::-webkit-scrollbar { /* Chrome, Safari, Opera */
+    display: none;
+}
+
+/* Styles de base pour les balises standard dans .article-content */
+
+.article-content h1 {
+    @apply text-4xl lg:text-5xl font-light tracking-tight text-gray-900 mb-6 mt-10;
+}
+.article-content h2 {
+    @apply scroll-mt-32 md:scroll-mt-24 text-3xl lg:text-4xl font-medium text-gray-900 mt-10 mb-4;
+}
+.article-content h3 {
+    @apply text-2xl font-normal text-gray-900 mt-8 mb-3;
+}
+.article-content h4 {
+    @apply text-xl font-medium text-gray-900 mt-6 mb-2;
+}
+.article-content h5 {
+    @apply text-lg font-semibold text-gray-900 mt-5 mb-2;
+}
+.article-content h6 {
+    @apply text-base font-bold text-gray-900 mt-4 mb-2 uppercase;
+}
+.article-content p {
+    @apply text-lg text-gray-800 mb-5 leading-relaxed;
+}
+.article-content ul, 
+.article-content ol {
+    @apply pl-6 mb-5;
+}
+.article-content ul {
+    @apply list-disc;
+}
+.article-content ol {
+    @apply list-decimal;
+}
+.article-content li {
+    @apply mb-2 text-lg text-gray-800;
+}
+.article-content a {
+    color: var(--color-primary) !important;
+    @apply underline underline-offset-2 transition;
+}
+.article-content a:hover {
+    color: var(--color-primary-800) !important;
+}
+.article-content a:active,
+.article-content a:focus {
+    color: var(--color-primary-700) !important;
+}
+.article-content blockquote {
+    border-left: 4px solid var(--color-primary-300);
+    @apply bg-gray-50 px-6 py-4 mb-6 text-lg italic text-gray-700;
+}
+@media (prefers-color-scheme: dark) {
+    .article-content blockquote {
+        border-left-color: var(--color-primary-700);
+    }
+}
+.article-content pre {
+    @apply bg-gray-100 px-4 py-3 overflow-x-auto mb-6 text-sm text-gray-700;
+}
+.article-content code {
+    @apply bg-gray-200 px-1 py-0.5 text-sm font-mono;
+}
+.article-content img {
+    @apply my-6 max-w-full shadow;
+}
+.article-content strong {
+    @apply font-semibold text-gray-900;
+}
+.article-content em {
+    @apply italic text-gray-900;
+}
+.article-content hr {
+    @apply my-10 border-gray-200;
+}
+.article-content table {
+    @apply w-fit max-w-full block overflow-x-scroll lg:overflow-x-auto border border-gray-200 my-5 text-left;
+}
+.article-content th {
+    @apply px-4 py-2 font-semibold bg-gray-100 border-b border-gray-200 text-gray-900;
+}
+.article-content td {
+    @apply px-4 py-2 border-b border-gray-200 text-gray-900;
+}
+
+/* Styles de base pour les balises standard dans .mdxeditor-rich-text-editor */
+
+.mdxeditor-rich-text-editor h1 {
+    @apply text-4xl lg:text-5xl font-light tracking-tight text-gray-900 mb-6 mt-10;
+}
+.mdxeditor-rich-text-editor h2 {
+    @apply scroll-mt-32 md:scroll-mt-24 text-3xl lg:text-4xl font-medium text-gray-900 mt-10 mb-4;
+}
+.mdxeditor-rich-text-editor h3 {
+    @apply text-2xl font-normal text-gray-900 mt-8 mb-3;
+}
+.mdxeditor-rich-text-editor h4 {
+    @apply text-xl font-medium text-gray-900 mt-6 mb-2;
+}
+.mdxeditor-rich-text-editor h5 {
+    @apply text-lg font-semibold text-gray-900 mt-5 mb-2;
+}
+.mdxeditor-rich-text-editor h6 {
+    @apply text-base font-bold text-gray-900 mt-4 mb-2 uppercase;
+}
+.mdxeditor-rich-text-editor p {
+    @apply text-lg text-gray-800 mb-5 leading-relaxed;
+}
+.mdxeditor-rich-text-editor ul, 
+.mdxeditor-rich-text-editor ol {
+    @apply pl-6 mb-5;
+}
+.mdxeditor-rich-text-editor ul {
+    @apply list-disc;
+}
+.mdxeditor-rich-text-editor ol {
+    @apply list-decimal;
+}
+.mdxeditor-rich-text-editor li {
+    @apply mb-2 text-lg text-gray-800;
+}
+.mdxeditor-rich-text-editor a {
+    color: var(--color-primary) !important;
+    @apply underline underline-offset-2 transition;
+}
+.mdxeditor-rich-text-editor a:hover {
+    color: var(--color-primary-800) !important;
+}
+.mdxeditor-rich-text-editor a:active,
+.mdxeditor-rich-text-editor a:focus {
+    color: var(--color-primary-700) !important;
+}
+.mdxeditor-rich-text-editor blockquote {
+    border-left: 4px solid var(--color-primary-300);
+    @apply bg-gray-50 px-6 py-4 mb-6 text-lg italic text-gray-700;
+}
+@media (prefers-color-scheme: dark) {
+    .mdxeditor-rich-text-editor blockquote {
+        border-left-color: var(--color-primary-700);
+    }
+}
+.mdxeditor-rich-text-editor pre {
+    @apply bg-gray-100 px-4 py-3 overflow-x-auto mb-6 text-sm text-gray-700;
+}
+.mdxeditor-rich-text-editor code {
+    @apply bg-gray-200 px-1 py-0.5 text-sm font-mono;
+}
+.mdxeditor-rich-text-editor img {
+    @apply my-6 max-w-full shadow;
+}
+.mdxeditor-rich-text-editor strong {
+    @apply font-semibold text-gray-900;
+}
+.mdxeditor-rich-text-editor em {
+    @apply italic text-gray-900;
+}
+.mdxeditor-rich-text-editor hr {
+    @apply my-10 border-gray-200;
+}
+.mdxeditor-rich-text-editor table {
+    @apply w-fit max-w-full block overflow-x-scroll lg:overflow-x-auto border border-gray-200 my-5 text-left;
+}
+.mdxeditor-rich-text-editor th {
+    @apply px-4 py-2 font-semibold bg-gray-100 border-b border-gray-200 text-gray-900;
+}
+.mdxeditor-rich-text-editor td {
+    @apply px-4 py-2 border-b border-gray-200 text-gray-900;
+}
+
+/* Styles de la toolbar de mdxeditor */
+.mdxeditor-toolbar {
+    @apply bg-white! border border-gray-200 shadow-md rounded-none!;
+}
